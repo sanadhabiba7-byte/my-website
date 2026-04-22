@@ -1,0 +1,156 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+    transition:0.3s;
+}
+
+/* Background */
+body{
+    height:100vh;
+    background: linear-gradient(160deg, #0f2027, #203a43, #2c5364);
+    color:#eee;
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding:18px 50px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+    font-size:24px;
+    color:#ffd700;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav ul li{
+    cursor:pointer;
+    position:relative;
+}
+
+/* خط يظهر تحت الكلام */
+nav ul li::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    background:#ffd700;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav ul li:hover::after{
+    width:100%;
+}
+
+/* Container */
+.container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:100px;
+}
+
+/* Card */
+.card{
+    width:240px;
+    padding:30px 20px;
+    border-radius:25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    text-align:center;
+    position:relative;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    overflow:hidden;
+}
+
+/* Glow Border Effect 🔥 */
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:25px;
+    padding:1px;
+    background:linear-gradient(45deg,#ffd700,transparent);
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+            mask-composite:exclude;
+}
+
+/* Hover احترافي */
+.card:hover{
+    transform: translateY(-12px) scale(1.04);
+}
+
+/* Badge */
+.badge{
+    position:absolute;
+    top:-12px;
+    right:-12px;
+    background:#ffd700;
+    color:black;
+    padding:6px 12px;
+    border-radius:12px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* Text */
+.card h3{
+    margin-bottom:10px;
+    color:#ffd700;
+}
+
+.card p{
+    font-size:14px;
+    opacity:0.8;
+}
+
+/* Button */
+.btn{
+    margin-top:15px;
+    padding:10px 15px;
+    border:none;
+    border-radius:12px;
+    background:#ffd700;
+    color:black;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:white;
+}
+
+/* Animation */
+.card{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
